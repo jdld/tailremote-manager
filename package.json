@@ -1,0 +1,35 @@
+{
+  "name": "tailremote-manager",
+  "version": "1.0.0",
+  "description": "TailRemote connection manager for Windows and macOS",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^34.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.local.tailremote-manager",
+    "productName": "TailRemote Manager",
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "renderer.js",
+      "style.css",
+      "tray.png",
+      "package.json"
+    ],
+    "win": {
+      "signAndEditExecutable": false,
+      "target": "nsis"
+    },
+    "mac": {
+      "target": "dmg",
+      "category": "public.app-category.utilities"
+    }
+  }
+}
